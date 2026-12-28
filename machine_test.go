@@ -10,16 +10,20 @@ type testMachine struct {
 
 func NewTestMachine() testMachine {
 	var t testMachine
-	t.results = make(chan int, 2)
+	t.results = make(chan int, 3)
 	return t
 }
 
-func (t *testMachine) Init() {
+func (t *testMachine) Initialize() {
 	t.results <- 0
 }
 
-func (t *testMachine) Run() {
+func (t *testMachine) Execute() {
 	t.results <- 1
+}
+
+func (t *testMachine) Terminate() {
+	t.results <- 2
 }
 
 func (t *testMachine) Verify() bool {
@@ -38,8 +42,9 @@ func (t *testMachine) Verify() bool {
 
 func TestCorrectVerify(t *testing.T) {
 	m := NewTestMachine()
-	m.Init()
-	m.Run()
+	m.Initialize()
+	m.Execute()
+	m.Terminate()
 	working := m.Verify()
 	if !working {
 		t.Errorf("Verification result was incorrect for correct execution.")
@@ -48,8 +53,9 @@ func TestCorrectVerify(t *testing.T) {
 
 func TestIncorrectVerify(t *testing.T) {
 	m := NewTestMachine()
-	m.Run()
-	m.Init()
+	m.Execute()
+	m.Initialize()
+	m.Terminate()
 	working := m.Verify()
 	if working {
 		t.Errorf("Verification result was incorrect for incorrect execution.")
@@ -58,7 +64,7 @@ func TestIncorrectVerify(t *testing.T) {
 
 func TestMissingRunVerify(t *testing.T) {
 	m := NewTestMachine()
-	m.Init()
+	m.Initialize()
 	working := m.Verify()
 	if working {
 		t.Errorf("Verification result was incorrect for incorrect execution.")
@@ -67,7 +73,7 @@ func TestMissingRunVerify(t *testing.T) {
 
 func TestMissingInitVerify(t *testing.T) {
 	m := NewTestMachine()
-	m.Run()
+	m.Execute()
 	working := m.Verify()
 	if working {
 		t.Errorf("Verification result was incorrect for incorrect execution.")
