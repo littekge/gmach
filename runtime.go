@@ -2,9 +2,14 @@
 // machines that communicate via a shared runtime.
 package gmach
 
+import (
+	"github.com/littekge/gmach/internal/routine"
+	"github.com/littekge/gmach/machines"
+)
+
 // Runtime coordinates the concurrent execution of one or multiple Routines.
 type Runtime struct {
-	routine routine
+	routine routine.Routine
 }
 
 // NewRuntime initializes and returns a new Runtime.
@@ -15,12 +20,11 @@ func NewRuntime() Runtime {
 
 // Start initializes and executes all machines registered in a Runtime.
 func (r *Runtime) Start() {
-	if r.routine.machine != nil {
-		r.routine.run()
-	}
+	go r.routine.Run()
+	r.routine.Wait()
 }
 
 // RegisterMachine regiesters a Machine to run inside of a given Runtime.
-func (r *Runtime) RegisterMachine(m Machine) {
-	r.routine.machine = m
+func (r *Runtime) RegisterMachine(m machines.Machine) {
+	r.routine = routine.New(m)
 }
