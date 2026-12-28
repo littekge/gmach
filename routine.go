@@ -8,13 +8,14 @@ type Machine interface {
 	Run()
 }
 
-// Routine manages the initialization, concurrent execution, and termination of
+// routine manages the initialization, concurrent execution, and termination of
 // a Machine.
-type Routine struct {
+type routine struct {
 	machine Machine
 }
 
-func (r Routine) Run() {
+// run initializes and exectutes the the Machine wrapped by the routine.
+func (r *routine) run() {
 	r.machine.Init()
 	go r.machine.Run()
 }
