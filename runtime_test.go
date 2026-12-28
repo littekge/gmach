@@ -8,7 +8,11 @@ import (
 
 func TestRuntime(t *testing.T) {
 	r := gmach.NewRuntime()
-	var m gmach.Machine
-	m = NewTestMachine()
-	r.RegisterMachine(m)
+	m := NewTestMachine()
+	r.RegisterMachine(&m)
+	r.Start()
+	correct := m.Verify()
+	if !correct {
+		t.Errorf("Verification result was incorrect.")
+	}
 }
