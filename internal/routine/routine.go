@@ -12,11 +12,11 @@ type Routine struct {
 }
 
 // New initializes and returns an empty routine.
-func New(m machines.Machine) Routine {
+func New(m machines.Machine) *Routine {
 	r := Routine{}
 	r.done = make(chan struct{})
 	r.machine = m
-	return r
+	return &r
 }
 
 // Run initializes, exectutes, and terminates the the Machine wrapped by the

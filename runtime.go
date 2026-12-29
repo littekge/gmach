@@ -3,13 +3,15 @@
 package gmach
 
 import (
+	"errors"
+
 	"github.com/littekge/gmach/internal/routine"
 	"github.com/littekge/gmach/machines"
 )
 
 // Runtime coordinates the concurrent execution of one or multiple Routines.
 type Runtime struct {
-	routine routine.Routine
+	routine *routine.Routine
 }
 
 // NewRuntime initializes and returns a new Runtime.
@@ -19,9 +21,13 @@ func NewRuntime() Runtime {
 }
 
 // Start initializes and executes all machines registered in a Runtime.
-func (r *Runtime) Start() {
+func (r *Runtime) Start() error {
+	if r.routine == nil {
+		return errors.New("fatal: runtime has no routines")
+	}
 	go r.routine.Run()
 	r.routine.Wait()
+	return nil
 }
 
 // RegisterMachine regiesters a Machine to run inside of a given Runtime.
