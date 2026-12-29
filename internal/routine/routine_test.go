@@ -40,8 +40,8 @@ func TestWait(t *testing.T) {
 		case <-waited:
 			t.Errorf("Routine did not wait despite unfinished execution.")
 		default:
-			w.Finish()
 		}
+		w.Finish()
 	})
 }
 
@@ -68,13 +68,13 @@ func TestWaitComplete(t *testing.T) {
 		r := New(&w)
 		go r.Run()
 		synctest.Wait()
+		w.Finish()
+		synctest.Wait()
 		waited := make(chan struct{})
 		go func() {
 			defer close(waited)
 			r.Wait()
 		}()
-		synctest.Wait()
-		w.Finish()
 		synctest.Wait()
 		select {
 		case <-waited:
