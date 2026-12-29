@@ -1,29 +1,29 @@
 // Package testutils provides testutils
 package testutils
 
-type testMachine struct {
+type StandardMachine struct {
 	results chan int
 }
 
-func NewTestMachine() testMachine {
-	var t testMachine
+func NewStandardMachine() StandardMachine {
+	var t StandardMachine
 	t.results = make(chan int, 3)
 	return t
 }
 
-func (t *testMachine) Initialize() {
+func (t *StandardMachine) Initialize() {
 	t.results <- 0
 }
 
-func (t *testMachine) Execute() {
+func (t *StandardMachine) Execute() {
 	t.results <- 1
 }
 
-func (t *testMachine) Terminate() {
+func (t *StandardMachine) Terminate() {
 	t.results <- 2
 }
 
-func (t *testMachine) Verify() bool {
+func (t *StandardMachine) Verify() bool {
 	correct := true
 	i := 0
 	close(t.results)

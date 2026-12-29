@@ -9,7 +9,7 @@ import (
 
 func TestRuntime(t *testing.T) {
 	r := gmach.NewRuntime()
-	m := testutils.NewTestMachine()
+	m := testutils.NewStandardMachine()
 	r.RegisterMachine(&m)
 	if err := r.Start(); err != nil {
 		t.Error(err)

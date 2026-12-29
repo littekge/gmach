@@ -7,7 +7,7 @@ import (
 )
 
 func TestCorrectVerify(t *testing.T) {
-	m := testutils.NewTestMachine()
+	m := testutils.NewStandardMachine()
 	m.Initialize()
 	m.Execute()
 	m.Terminate()
@@ -18,7 +18,7 @@ func TestCorrectVerify(t *testing.T) {
 }
 
 func TestIncorrectVerify(t *testing.T) {
-	m := testutils.NewTestMachine()
+	m := testutils.NewStandardMachine()
 	m.Execute()
 	m.Initialize()
 	m.Terminate()
@@ -29,7 +29,7 @@ func TestIncorrectVerify(t *testing.T) {
 }
 
 func TestMissingRunVerify(t *testing.T) {
-	m := testutils.NewTestMachine()
+	m := testutils.NewStandardMachine()
 	m.Initialize()
 	working := m.Verify()
 	if working {
@@ -38,7 +38,7 @@ func TestMissingRunVerify(t *testing.T) {
 }
 
 func TestMissingInitVerify(t *testing.T) {
-	m := testutils.NewTestMachine()
+	m := testutils.NewStandardMachine()
 	m.Execute()
 	working := m.Verify()
 	if working {
