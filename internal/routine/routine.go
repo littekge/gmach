@@ -2,14 +2,19 @@
 // lifetime, and termination of a Machine.
 package routine
 
-import "github.com/littekge/gmach/machines"
+import (
+	"sync"
+
+	"github.com/littekge/gmach/machines"
+)
 
 // Routine manages the initialization, execution, and termination of
 // a Machine.
 type Routine struct {
-	done      chan struct{}
-	terminate chan struct{}
-	machine   machines.Machine
+	done          chan struct{}
+	terminate     chan struct{}
+	terminateOnce sync.Once
+	machine       machines.Machine
 }
 
 // New initializes and returns an empty routine.
@@ -25,15 +30,8 @@ func New(m machines.Machine) *Routine {
 // routine.
 func (r *Routine) Run() {
 	// Deferred funcs
-	defer func() {
-		close(r.done)
-		// Close terminate if not already closed.
-		select {
-		case <-r.terminate:
-		default:
-			close(r.terminate)
-		}
-	}()
+	defer func() { close(r.done) }()
+	defer r.Terminate()
 	defer r.machine.Terminate()
 	// Regular execution
 	r.machine.Initialize()
@@ -69,5 +67,7 @@ func (r *Routine) Wait() {
 
 // Terminate safely ends the routine and puts it into a closed state.
 func (r *Routine) Terminate() {
-	close(r.terminate)
+	r.terminateOnce.Do(func() {
+		close(r.terminate)
+	})
 }
