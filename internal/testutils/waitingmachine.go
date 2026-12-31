@@ -16,9 +16,9 @@ func (w *WaitingMachine) Initialize() {
 	w.machine.Initialize()
 }
 
-func (w *WaitingMachine) Execute() {
+func (w *WaitingMachine) Execute() bool {
 	<-w.finish
-	w.machine.Execute()
+	return w.machine.Execute()
 }
 
 func (w *WaitingMachine) Terminate() {

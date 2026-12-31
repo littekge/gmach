@@ -15,8 +15,9 @@ func (t *StandardMachine) Initialize() {
 	t.results <- 0
 }
 
-func (t *StandardMachine) Execute() {
+func (t *StandardMachine) Execute() bool {
 	t.results <- 1
+	return true
 }
 
 func (t *StandardMachine) Terminate() {
