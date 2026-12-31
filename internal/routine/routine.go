@@ -65,7 +65,8 @@ func (r *Routine) Wait() {
 	<-r.done
 }
 
-// Terminate safely ends the routine and puts it into a closed state.
+// Terminate requests for a routine to finish execution and enter a closed
+// state.
 func (r *Routine) Terminate() {
 	r.terminateOnce.Do(func() {
 		close(r.terminate)
