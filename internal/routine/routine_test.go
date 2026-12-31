@@ -41,7 +41,7 @@ func TestWait(t *testing.T) {
 			t.Errorf("Routine did not wait despite unfinished execution.")
 		default:
 		}
-		w.Finish()
+		w.End()
 	})
 }
 
@@ -54,7 +54,7 @@ func TestDone(t *testing.T) {
 		if r.Done() {
 			t.Errorf("Routine incorrectly reports completion.")
 		}
-		w.Finish()
+		w.End()
 		synctest.Wait()
 		if !r.Done() {
 			t.Errorf("Finished routine incorrectly reports activity.")
@@ -68,7 +68,7 @@ func TestWaitComplete(t *testing.T) {
 		r := New(&w)
 		go r.Run()
 		synctest.Wait()
-		w.Finish()
+		w.End()
 		synctest.Wait()
 		waited := make(chan struct{})
 		go func() {

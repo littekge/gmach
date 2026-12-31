@@ -1,13 +1,13 @@
 package testutils
 
 type WaitingMachine struct {
-	finish  chan struct{}
+	end     chan struct{}
 	machine StandardMachine
 }
 
 func NewWaitingMachine() WaitingMachine {
 	var w WaitingMachine
-	w.finish = make(chan struct{})
+	w.end = make(chan struct{})
 	w.machine = NewStandardMachine()
 	return w
 }
@@ -17,7 +17,7 @@ func (w *WaitingMachine) Initialize() {
 }
 
 func (w *WaitingMachine) Execute() bool {
-	<-w.finish
+	<-w.end
 	return w.machine.Execute()
 }
 
@@ -29,6 +29,6 @@ func (w *WaitingMachine) Verify() bool {
 	return w.machine.Verify()
 }
 
-func (w *WaitingMachine) Finish() {
-	close(w.finish)
+func (w *WaitingMachine) End() {
+	close(w.end)
 }

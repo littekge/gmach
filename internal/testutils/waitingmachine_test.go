@@ -7,7 +7,7 @@ import (
 	"github.com/littekge/gmach/internal/testutils"
 )
 
-func TestCorrectExecution(t *testing.T) {
+func TestWaitingMachine(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		w := testutils.NewWaitingMachine()
 		w.Initialize()
@@ -25,7 +25,7 @@ func TestCorrectExecution(t *testing.T) {
 		default:
 
 		}
-		w.Finish()
+		w.End()
 		<-done
 		w.Terminate()
 		if !w.Verify() {
