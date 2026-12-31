@@ -30,7 +30,7 @@ func New(m machines.Machine) *Routine {
 // routine.
 func (r *Routine) Run() {
 	// Deferred funcs
-	defer func() { close(r.done) }()
+	defer close(r.done)
 	defer r.Terminate()
 	defer r.machine.Terminate()
 	// Regular execution
